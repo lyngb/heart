@@ -1,0 +1,12 @@
+{
+  "name": "✦ 心的形状 — Music Constellation",
+  "short_name": "心的形状",
+  "description": "每一句话都是一颗星。留言变成星星，连成星座，合成音乐。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a1a",
+  "theme_color": "#0a0a1a",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
