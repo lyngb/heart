@@ -1,0 +1,343 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a1a;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+canvas {
+  display: block;
+}
+
+/* Overlay UI */
+.overlay {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.overlay > * {
+  pointer-events: auto;
+}
+
+/* Header */
+.header {
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: linear-gradient(180deg, rgba(10,10,26,0.8) 0%, transparent 100%);
+}
+
+.header h1 {
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.8);
+}
+
+.header h1 span {
+  color: #FFD700;
+}
+
+.header .stats {
+  text-align: right;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+}
+
+.header .stats strong {
+  color: #FFD700;
+  font-weight: 500;
+}
+
+/* Message Form */
+.form-container {
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 520px;
+}
+
+.form-container form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 8px;
+}
+
+.form-container input[type="text"] {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  padding: 10px 12px;
+  outline: none;
+  min-width: 0;
+}
+
+.form-container input::placeholder {
+  color: rgba(255,255,255,0.3);
+}
+
+.form-container input[name="author"] {
+  flex: 0 0 100px;
+}
+
+.form-container button {
+  background: #FFD700;
+  color: #0a0a1a;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+
+.form-container button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(255,215,0,0.3);
+}
+
+.form-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.9);
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* Weekly status badge */
+.week-badge {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  z-index: 10;
+  letter-spacing: 1px;
+}
+
+/* Message Wall */
+.message-wall {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px;
+  background: linear-gradient(0deg, rgba(10,10,26,0.9) 0%, transparent 100%);
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.message-chip {
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 10px 14px;
+  max-width: 240px;
+  cursor: pointer;
+  transition: background 0.2s;
+  pointer-events: auto;
+}
+
+.message-chip:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.message-chip .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.message-chip .author {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 2px;
+}
+
+.message-chip .text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Player bar */
+.player-bar {
+  position: fixed;
+  bottom: 110px;
+  right: 24px;
+  z-index: 15;
+  pointer-events: auto;
+}
+
+.player-btn {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #fff;
+  font-size: 18px;
+  transition: all 0.2s;
+}
+
+.player-btn:hover {
+  background: rgba(255,215,0,0.2);
+  border-color: #FFD700;
+}
+
+/* Share Card */
+.share-card {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+.share-card-inner {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 32px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+.share-card-inner h3 {
+  color: #FFD700;
+  margin-bottom: 12px;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.share-card-inner p {
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.share-card-inner .quote {
+  color: rgba(255,255,255,0.9);
+  font-style: italic;
+  font-size: 16px;
+  padding: 16px;
+  border-left: 2px solid #FFD700;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.share-card-inner .actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.share-card-inner .actions button {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 8px 20px;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.share-card-inner .actions button:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.share-card-inner .actions button.primary {
+  background: #FFD700;
+  color: #0a0a1a;
+  font-weight: 600;
+}
+
+.share-card-inner .close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  font-size: 20px;
+  cursor: pointer;
+}
